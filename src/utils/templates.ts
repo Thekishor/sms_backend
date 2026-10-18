@@ -27,7 +27,7 @@ export const OTP_TEMPLATE = (
   return `
 <div style="margin:0;padding:20px;background:#F8FAFC;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;">
 
-  <div style="max-width:420px;width:100%;margin:0 auto;background:#FFFFFF;border:1px solid #E5E7EB;border-radius:14px;padding:24px;box-sizing:border-box;">
+  <div style="max-width:420px;width:100%;margin:0 auto;background:#FFFFFF;border:1px solid #E5E7EB;border-radius:12px;padding:24px;box-sizing:border-box;">
 
     <h1 style="margin:0 0 12px;font-size:22px;font-weight:700;color:#111827;">
       ${title}
@@ -37,22 +37,22 @@ export const OTP_TEMPLATE = (
       ${message}
     </p>
 
-    <div style="margin:0 0 24px;padding:16px;background:#F8FAFC;border:1px solid #E5E7EB;border-radius:10px;text-align:center;">
-      <p style="margin:0;font-size:34px;font-weight:700;letter-spacing:6px;color:#111827;font-family:monospace;">
+    <div style="margin:0 0 24px;padding:16px;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:8px;text-align:center;">
+      <p style="margin:0;font-size:30px;font-weight:700;letter-spacing:6px;color:#111827;font-family:monospace;">
         ${otp}
       </p>
     </div>
 
-    <p style="margin:0 0 10px;font-size:15px;line-height:1.6;color:#4B5563;">
-      This OTP will expire in <strong>${expiry}</strong>.
+    <p style="margin:0 0 10px;font-size:14px;line-height:1.6;color:#4B5563;">
+      This code expires in <strong>${expiry}</strong>.
     </p>
 
-    <p style="margin:0 0 10px;font-size:15px;line-height:1.6;color:#4B5563;">
-      If you did not request this, please ignore this email.
+    <p style="margin:0 0 16px;font-size:14px;line-height:1.6;color:#4B5563;">
+      If you didn't request this, please ignore this email.
     </p>
 
-    <p style="margin:0 0 20px;font-size:13px;line-height:1.6;color:#6B7280;">
-      For your security, never share this OTP with anyone.
+    <p style="margin:0;padding-top:14px;border-top:1px solid #E5E7EB;font-size:12px;line-height:1.6;color:#6B7280;">
+      For your security, never share this code with anyone.
     </p>
 
   </div>
