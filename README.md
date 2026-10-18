@@ -1,6 +1,6 @@
 # SMS Backend
 
-A production-grade, multi-tenant SMS backend system built with Node.js, Express, TypeScript, Prisma ORM, Neon PostgreSQL, Redis Cloud, and WebSockets.
+A production-grade, multi-tenant SMS backend system built with Node.js, Express, TypeScript, Prisma ORM, Neon PostgreSQL, Redis Cloud, and WebSocket (Socket.io).
 
 ---
 
@@ -34,7 +34,7 @@ A production-grade, multi-tenant SMS backend system built with Node.js, Express,
 
 ### Inventory & Stock Control
 
-- Comprehensive inventory lists with detailed Stock Keeping Units (SKU) and Unit of Measure (UOM) types (e.g. `PIECE`, `BOX`, `PACK`, `DOZEN`, `KILOGRAM`).
+- Comprehensive inventory lists with detailed Stock Keeping Units (SKU) and Unit of Measure types (e.g. `PIECE`, `BOX`, `PACK`, `DOZEN`, `KILOGRAM`).
 - Batch tracking (`InventoryBatch`) capturing purchase prices, suppliers, and expiration dates.
 - Supplier management.
 - Stock movements log (`StockHistory`) with movement types (`IN`, `OUT`, `ADJUSTMENT`) and reasons (`PURCHASE`, `ISSUE`, `RETURN`, `DAMAGE`, `LOST`, `MANUAL_ADJUSTMENT`).
@@ -42,7 +42,7 @@ A production-grade, multi-tenant SMS backend system built with Node.js, Express,
 
 ### Subscription & Billing
 
-- SaaS subscription statuses: `TRIAL`, `PAID`, `EXPIRED`, `CANCELLED`.
+- SaaS subscription status: `TRIAL`, `PAID`, `EXPIRED`, `CANCELLED`.
 - Verification of payments via bank transfer, QR, cash, or cheques.
 - Automated scheduler to trigger notifications and disable services upon subscription expiry.
 
