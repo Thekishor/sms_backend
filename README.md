@@ -1,4 +1,4 @@
-# SMS Backend
+# SMS Multi-Tenant Management Platform
 
 A production-grade, multi-tenant SMS backend system built with Node.js, Express, TypeScript, Prisma ORM, Neon PostgreSQL, Redis Cloud, and WebSocket (Socket.io).
 
