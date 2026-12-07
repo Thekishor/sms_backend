@@ -1,4 +1,5 @@
 import winston from "winston";
+import { inspect } from "node:util";
 import "winston-daily-rotate-file";
 
 const logFormat = winston.format.combine(
@@ -39,7 +40,7 @@ export const logError = (message: string, err: unknown) => {
         });
     } else {
         logger.error(message, {
-            message: String(err),
+            message: inspect(err),
         })
     }
 }

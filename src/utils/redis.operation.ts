@@ -8,7 +8,7 @@ export const redisOperation = {
         try {
             return await redis.get(key);
         } catch (err) {
-            logError("Redis GET failed", err);
+            logError("Failed to get data from redis", err);
             return null;
         }
     },
@@ -46,7 +46,7 @@ export const redisOperation = {
         try {
             return await redis.ttl(key);
         } catch (err) {
-            logError("Redis TTL failed", err);
+            logError("Failed to get TTL from redis", err);
             return -1;
         }
     }
