@@ -12,7 +12,7 @@ const worker = new Worker(
 
             const { email, subject, emailVerificationTemplate } = job.data;
             await sendEmail(email, subject, emailVerificationTemplate);
-            logger.info(`Verification mail sent to ${email}`);
+            logger.info(`Account/Email verification mail sent to ${email} at ${new Date().toISOString()} (job id: ${job.id})`);
         }
 
         // for reset password verification otp mail
@@ -20,7 +20,7 @@ const worker = new Worker(
 
             const { email, subject, passwordResetTemplate } = job.data;
             await sendEmail(email, subject, passwordResetTemplate);
-            logger.info(`Password reset mail sent to ${email}`);
+            logger.info(`Password reset mail sent to ${email} at ${new Date().toISOString()} (job id: ${job.id})`);
         }
 
         // for subscription expiry mail
@@ -28,7 +28,7 @@ const worker = new Worker(
 
             const { email, subject, subscriptionExpiryTemplate } = job.data;
             await sendEmail(email, subject, subscriptionExpiryTemplate);
-            logger.info(`Subscription expiry mail sent to ${email}`);
+            logger.info(`Subscription expiry mail sent to ${email} at ${new Date().toISOString()} (job id: ${job.id})`);
         }
 
         // for company status update
@@ -36,26 +36,27 @@ const worker = new Worker(
 
             const { email, subject, companyStatusTemplate } = job.data;
             await sendEmail(email, subject, companyStatusTemplate);
-            logger.info(`Company status update mail sent to ${email}`);
+            logger.info(`Company status update mail sent to ${email} at ${new Date().toISOString()} (job id: ${job.id})`);
         }
     },
     {
         connection: bullmqRedis,
+        concurrency: 5, // Number of concurrent jobs the worker can process
     }
 );
 
 worker.on("ready", () => {
-    logger.info(`Email worker is ready`);
+    logger.info(`Email worker is ready at ${new Date().toISOString()}`);
 })
 
 worker.on("completed", (job) => {
-    logger.info(`Job ${job.id} completed`);
+    logger.info(`Job ${job.id} completed at ${new Date().toISOString()}`);
 });
 
 worker.on("failed", (job, error) => {
-    logError(`Job ${job?.id} failed:`, error);
+    logError(`Job ${job?.id} failed at ${new Date().toISOString()}:`, error);
 });
 
 worker.on("error", (error) => {
-    logError(`Worker error:`, error);
+    logError(`Worker error at ${new Date().toISOString()}:`, error);
 })

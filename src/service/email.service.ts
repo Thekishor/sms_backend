@@ -18,6 +18,9 @@ export async function sendEmailToAdmin(
 
         try {
 
+            // first one is job name, 
+            // second one is job data(payload), 
+            // third one is job options(attempts, backoff, removeOnComplete, removeOnFail)
             await emailQueue.add("email-verification", {
                 email,
                 subject,
@@ -33,7 +36,8 @@ export async function sendEmailToAdmin(
                 backoff: {
                     type: "exponential",
                     delay: 5000,
-                }
+                },
+                priority: 1, // Set the priority of the job (lower number = higher priority)
             })
         } catch (error) {
             logError("Failed to queue verification email:", error);
@@ -67,7 +71,8 @@ export async function sendEmailToAdmin(
                 backoff: {
                     type: "exponential",
                     delay: 5000,
-                }
+                },
+                priority: 1, // Set the priority of the job (lower number = higher priority)
             })
         } catch (error) {
             logError("Failed to queue reset password email:", error);
@@ -117,7 +122,8 @@ export async function sendEmailToCompany(
             backoff: {
                 type: "exponential",
                 delay: 5000,
-            }
+            },
+            priority: 10,
         })
     } catch (error) {
         logError("Failed to queue subscription expiring email:", error);
@@ -163,7 +169,8 @@ export async function sendCompanyStatusMail(
             backoff: {
                 type: "exponential",
                 delay: 5000,
-            }
+            },
+            priority: 5,
         })
     } catch (error) {
         logError("Failed to queue company status update mail:", error);
